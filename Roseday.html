@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Rose Day Surprise! 🌹✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-red: #e91e63;
+            --soft-pink: #ffafbd;
+            --pastel-green: #e1f5fe;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--white); 
+            color: #333; 
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Animations --- */
+        @keyframes floatPetal {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 5px var(--rose-red); }
+            50% { box-shadow: 0 0 20px var(--rose-red); }
+            100% { box-shadow: 0 0 5px var(--rose-red); }
+        }
+
+        @keyframes emojiPop {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* --- Global Decoration --- */
+        #particle-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 100;
+        }
+
+        .petal { position: absolute; font-size: 25px; animation: floatPetal 6s linear infinite; }
+
+        section {
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 40px 20px; text-align: center; position: relative;
+        }
+
+        /* --- Hero Section --- */
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.5rem, 10vw, 5rem);
+            color: var(--rose-red);
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        .warning {
+            background: #fff0f3;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #ff4081;
+            margin-top: 15px;
+        }
+
+        /* --- Cards Section --- */
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; width: 100%; max-width: 1000px; margin-top: 50px;
+        }
+
+        .rose-card {
+            background: white; border-radius: 25px; padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.4s; cursor: pointer; border: 2px solid transparent;
+        }
+
+        .rose-card:hover { transform: translateY(-10px); border-color: var(--soft-pink); }
+        .rose-card:hover .rose-icon { transform: rotate(25deg); }
+        .rose-icon { font-size: 4rem; display: block; margin-bottom: 15px; transition: 0.4s; }
+        .rose-card h3 { font-family: 'Nunito', sans-serif; color: var(--rose-red); margin-bottom: 10px; }
+
+        /* --- Interactive Question --- */
+        .ask-ui { max-width: 600px; width: 100%; position: relative; }
+        .btn-group { display: flex; gap: 20px; justify-content: center; align-items: center; margin-top: 40px; min-height: 100px; }
+
+        .btn {
+            border: none; padding: 18px 45px; border-radius: 50px;
+            font-size: 1.2rem; font-weight: 800; cursor: pointer;
+            font-family: 'Nunito', sans-serif; transition: 0.2s;
+        }
+
+        #yes-btn {
+            background: var(--rose-red); color: white;
+            animation: pulseGlow 2s infinite;
+        }
+
+        #no-btn {
+            background: #eee; color: #555; position: relative;
+        }
+
+        .broken-text { color: var(--rose-red); font-weight: bold; margin-top: 20px; line-height: 1.6; }
+
+        /* --- Success Message --- */
+        #success-msg { display: none; transform: scale(0.9); transition: 0.5s; }
+        #success-msg.show { display: block; transform: scale(1); }
+
+        .fade-in-text {
+            font-family: 'Great Vibes', cursive; font-size: 2.5rem;
+            color: var(--rose-red); margin-top: 40px;
+        }
+
+        /* --- Footer --- */
+        footer { padding: 40px; background: #fffafb; width: 100%; border-top: 1px solid #ffe4e8; }
+    </style>
+</head>
+<body>
+
+    <div id="particle-container"></div>
+
+    <section>
+        <div class="hero">
+            <h1>Happy Rose Day 🌹❤️</h1>
+            <p style="font-size: 1.2rem;">Welcome to your digital garden!</p>
+            <div class="warning">Warning: This website may cause smiling 😄</div>
+        </div>
+    </section>
+
+    <section style="background-color: var(--pastel-green);">
+        <h2 style="font-family: 'Nunito'; font-size: 2rem;">Choose Your Rose 😜</h2>
+        <div class="grid">
+            <div class="rose-card">
+                <span class="rose-icon">🌹</span>
+                <h3>Red Rose</h3>
+                <p>“For love… and unlimited patience 😆”</p>
+            </div>
+            <div class="rose-card">
+                <span class="rose-icon">🌼</span>
+                <h3>Yellow Rose</h3>
+                <p>“For friendship + jokes”</p>
+            </div>
+            <div class="rose-card">
+                <span class="rose-icon">🌸</span>
+                <h3>Pink Rose</h3>
+                <p>“For sweetness with drama 😜”</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="ask-section">
+        <div class="ask-ui" id="question-box">
+            <h2 style="font-family: 'Nunito'; font-size: 2.5rem;">Will You Accept My Rose? 🌹</h2>
+            <div class="btn-group">
+                <button id="yes-btn" class="btn" onclick="celebrate()">YES 🌹</button>
+                <button id="no-btn" class="btn" onmouseover="dodge()" onclick="dodge()">NO 😜</button>
+            </div>
+            <div id="no-feedback" class="broken-text hidden"></div>
+        </div>
+
+        <div id="success-msg">
+            <h1 style="font-size: 3rem;">Thank You! ❤️🌹</h1>
+            <p style="font-size: 1.3rem; line-height: 1.8; max-width: 600px; margin: 0 auto;">
+                “Thank you for accepting my rose.<br>Just like this flower, my feelings are fresh and true ❤️”
+            </p>
+            <p class="fade-in-text">“Among all the roses in the world, I’d still choose you.”</p>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <h2 style="font-family: 'Great Vibes'; font-size: 3rem; color: var(--rose-red);">Happy Rose Day 🌹💖</h2>
+        <p style="margin-top: 10px;">Keep smiling, you just made my day.</p>
+        <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.5;">Made with ❤️ for someone special</p>
+    </footer>
+
+    <script>
+        const particleContainer = document.getElementById('particle-container');
+        const noBtn = document.getElementById('no-btn');
+
+        // --- Petal Animation ---
+        function createPetal(symbol = '🌹') {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.innerHTML = symbol;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            particleContainer.appendChild(petal);
+            setTimeout(() => petal.remove(), 6000);
+        }
+        setInterval(() => createPetal('🌹'), 600);
+        setInterval(() => createPetal('🌸'), 1500);
+
+        // --- Interaction Logic ---
+        function dodge() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            const feedback = document.getElementById('no-feedback');
+            feedback.innerHTML = "Oh no! These roses are heartbroken 🌹💔 <br> Please save them by pressing YES 😄";
+            feedback.classList.remove('hidden');
+
+            // Burst of sad roses
+            for(let i=0; i<10; i++) {
+                setTimeout(() => createPetal('🥀'), i * 100);
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('question-box').classList.add('hidden');
+            document.getElementById('question-box').style.display = 'none';
+            const success = document.getElementById('success-msg');
+            success.classList.add('show');
+            
+            // Emoji Burst
+            const emojis = ['🌹', '❤️', '✨', '💖', '🥰'];
+            for(let i=0; i<60; i++) {
+                setTimeout(() => {
+                    const e = emojis[Math.floor(Math.random() * emojis.length)];
+                    createPetal(e);
+                }, i * 50);
+            }
+
+            // Scroll to footer at end
+            setTimeout(() => {
+                document.getElementById('footer').scrollIntoView({ behavior: 'smooth' });
+            }, 3000);
+        }
+
+        // --- Optional Sound Logic ---
+        function playPop() {
+            // Browsers usually block auto-audio, but we can trigger it here if you add a file
+            console.log("Pop!");
+        }
+    </script>
+</body>
+</html>
